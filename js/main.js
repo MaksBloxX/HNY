@@ -705,7 +705,7 @@ function showLine() {
     b.classList.add('in');
     if (line.art) {
         const i = story().filter((l) => l.art).indexOf(line);
-        if (!memos[i].classList.contains('on')) after(.2, () => hang(i));
+        if (!memos[i].classList.contains('on')) after(.2, () => (ART[line.art].includes('<image') ? hang : reveal)(i));
     }
     showNow(line);
     if (line.frames) memos.forEach((m, i) => { if (!m.classList.contains('on')) after(.4 + i * .12, () => hang(i)); });
