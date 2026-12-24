@@ -83,11 +83,13 @@
         <div class="clock" id="clock"></div>
         <button type="button" id="lang"></button>
         <button type="button" id="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v8h14v-8"/></svg><span class="label" id="shareLabel"></span></button>
+        <button type="button" id="albumBtn" aria-label="Memory album" title="Memory album" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4"/></svg></button>
         <button type="button" id="replay" aria-label="Replay" title="Replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4.500 10A8 8 0 1 1 4 14"/></svg></button>
         <button type="button" id="mute" aria-pressed="false" aria-label="Mute sound" title="Mute sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L13 19V5L7.500 9.500z"/><path class="on" d="M16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/><path class="off" d="M17 9.500l5 5M22 9.500l-5 5" hidden/></svg></button>
     </div>
 
     <div id="now" hidden><div class="card"><img alt=""><p></p></div></div>
+    <div id="album" hidden><button type="button" aria-label="Close">✕</button><h2></h2><div></div></div>
     <div id="view" hidden><img alt=""><p></p></div>
     <div class="toast" id="toast" role="status" hidden></div>
 </div>

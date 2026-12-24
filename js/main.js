@@ -561,6 +561,7 @@ function reveal(i, k = 0, n = 1) {
 
 /* ================= THE LETTER ================= */
 function writeLetter() {
+    $('albumBtn').hidden = state !== 'party';
     const L = TEXT[lang].letter, box = $('letter');
     box.textContent = '';
     box.classList.toggle('open', state === 'party' && clock - partyAt > 3.5); /* already painted: only the words change */
@@ -749,8 +750,10 @@ function showNow(line) {
     const height = tall ? H - top - 8 : Math.max(110, stageRect.top - top - 6);
     Object.assign(box.style, { left: left + 'px', top: top + 'px', width: width + 'px', height: height + 'px' });
     const el = box.firstElementChild, img = el.querySelector('img');
-    el.style.width = Math.min(width - 12, (height - 40) * 4 / 3 + 12) + 'px';
+    const fit = () => { el.style.width = Math.min(width - 12, (height - 42) * (img.naturalWidth / img.naturalHeight || 4 / 3) + 16) + 'px'; };
+    img.onload = fit;
     img.src = `images/memories/${line.art}.jpg`;
+    fit();
     img.alt = line.cap;
     el.querySelector('p').textContent = line.cap;
     if (!fresh) return;
@@ -998,6 +1001,7 @@ function launch() {
 
 function finale() {
     state = 'party';
+    $('albumBtn').hidden = false;
     queue = [];
     partyAt = clock;
     readFrom = clock + 6.5; /* the message is painted by then */
@@ -1298,6 +1302,29 @@ $('now').querySelector('img').addEventListener('click', (e) => {
 ['light', 'replay', 'lang'].forEach((id) => $(id).addEventListener('click', () => { if (id !== 'lang') { $('now').hidden = true; card = -1; document.querySelectorAll('.ghost').forEach((g) => g.remove()); } }));
 addEventListener('keydown', (e) => { if (e.key === 'Escape') closeView(); });
 $('replay').addEventListener('click', closeView);
+/* The memory album: every photo of the year in one place, opened from the party */
+$('albumBtn').addEventListener('click', () => {
+    const grid = $('album').querySelector('div');
+    grid.textContent = '';
+    (TEXT[lang].oldStory[oldYear] || TEXT[lang].oldStory.any).filter((l) => isPhoto(l.art)).forEach((l) => {
+        const fig = document.createElement('figure'), img = new Image(), cap = document.createElement('figcaption');
+        img.src = `images/memories/${l.art}.jpg`;
+        img.alt = cap.textContent = l.cap;
+        img.onclick = () => {
+            $('view').querySelector('img').src = img.src;
+            $('view').querySelector('p').textContent = l.cap;
+            $('view').hidden = false;
+        };
+        fig.append(img, cap);
+        grid.append(fig);
+    });
+    $('album').querySelector('h2').textContent = lang === 'bn' ? 'স্মৃতির অ্যালবাম' : 'Memory album';
+    $('album').hidden = false;
+});
+const closeAlbum = () => { $('album').hidden = true; };
+$('album').querySelector('button').addEventListener('click', closeAlbum);
+addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAlbum(); });
+$('replay').addEventListener('click', () => { closeAlbum(); $('albumBtn').hidden = true; });
 $('bubble').addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') readAt = clock; });
 $('bubble').addEventListener('pointerleave', () => { readAt = -99; });
 $('light').addEventListener('click', strike);
@@ -1316,7 +1343,7 @@ $('mute').addEventListener('click', () => {
 });
 
 $('scene').addEventListener('pointerdown', (e) => {
-    if (e.button || e.target.closest('button, .toast, .hit, .memo, #view, #now img')) return;
+    if (e.button || e.target.closest('button, .toast, .hit, .memo, #view, #now img, #album')) return;
     if (state === 'party') {
         initAudio();
         if (e.clientY >= wallTop) return turnTo('wall');
