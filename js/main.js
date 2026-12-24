@@ -495,6 +495,12 @@ const SKETCH = [
 ];
 const BLANK = '<rect width="80" height="62" fill="#e6eef3"/><rect x="8" y="8" width="64" height="46" rx="4" fill="none" stroke="#8ba0b4" stroke-width="2.500" stroke-dasharray="6 5"/>';
 
+/* Real photos of the year: images/memories/NAME.jpg, used with art: 'NAME' in text.js */
+['pitha', 'friends', 'meeting', 'tour', 'cseday', 'prize', 'rally', 'icpc', 'farewell'].forEach((k) => {
+    new Image().src = `images/memories/${k}.jpg`;
+    ART[k] = `<rect width="80" height="62" fill="#0d1729"/><image href="images/memories/${k}.jpg" width="80" height="62" preserveAspectRatio="xMidYMid meet"/>`;
+});
+
 /* Old year: one picture per memory. New year: seven frames that fill in as it talks. */
 const pictures = () => who === 'old'
     ? story().filter((l) => l.art).map((l) => ({ svg: ART[l.art], cap: l.cap }))
@@ -699,8 +705,9 @@ function showLine() {
     b.classList.add('in');
     if (line.art) {
         const i = story().filter((l) => l.art).indexOf(line);
-        if (!memos[i].classList.contains('on')) after(.2, () => reveal(i));
+        if (!memos[i].classList.contains('on')) after(.2, () => hang(i));
     }
+    showNow(line);
     if (line.frames) memos.forEach((m, i) => { if (!m.classList.contains('on')) after(.4 + i * .12, () => hang(i)); });
     if (line.draw && !drawn.has(line.draw[0])) after(.2, () => {
         line.draw.forEach((i) => drawn.add(i));
@@ -710,6 +717,22 @@ function showLine() {
     speaker().el.classList.toggle('crying', !!line.cry);
     if (who === 'old' && at === story().length - 1) armFuse();
 }
+/* The photo of the line being told, shown large: on the wall (upright) or beside the bubble (sideways) */
+function showNow(line) {
+    const box = $('now'), img = box.querySelector('img');
+    box.hidden = !line.art || !ART[line.art].includes('<image');
+    if (box.hidden) return;
+    const tall = W < H, left = 10, top = tall ? wallTop + 22 : 100;
+    const width = tall ? W - 20 : Math.max(120, $('bubble').offsetLeft - 20);
+    const height = tall ? H - top - 12 : Math.max(80, stageRect.top - top - 8);
+    Object.assign(box.style, { left: left + 'px', top: top + 'px', width: width + 'px', height: height + 'px' });
+    img.src = `images/memories/${line.art}.jpg`;
+    img.alt = line.cap;
+    img.classList.remove('in');
+    void img.offsetWidth;
+    img.classList.add('in');
+}
+addEventListener('resize', () => setTimeout(() => { if (!$('now').hidden) showNow(story()[at]); }, 150));
 /* A long line on a short phone would climb over the pictures, so the text gives way a little. */
 function fitBubble() {
     const b = $('bubble');
@@ -1223,6 +1246,31 @@ async function share() {
 }
 
 $('begin').addEventListener('click', begin);
+/* Tap a hung photo to see it large; the story waits meanwhile */
+let holding = 0;
+const closeView = () => { $('view').hidden = true; clearInterval(holding); readAt = -99; };
+$('rope').addEventListener('click', (e) => {
+    const m = e.target.closest('.memo'), pic = m && m.querySelector('image');
+    if (!pic) return;
+    $('view').querySelector('img').src = pic.getAttribute('href');
+    $('view').querySelector('p').textContent = m.querySelector('figcaption').textContent;
+    $('view').hidden = false;
+    readAt = clock;
+    clearInterval(holding);
+    holding = setInterval(() => { readAt = clock; }, 200);
+});
+$('view').addEventListener('click', closeView);
+$('now').querySelector('img').addEventListener('click', (e) => {
+    $('view').querySelector('img').src = e.target.getAttribute('src');
+    $('view').querySelector('p').textContent = e.target.alt;
+    $('view').hidden = false;
+    readAt = clock;
+    clearInterval(holding);
+    holding = setInterval(() => { readAt = clock; }, 200);
+});
+['light', 'replay', 'lang'].forEach((id) => $(id).addEventListener('click', () => { if (id !== 'lang') $('now').hidden = true; }));
+addEventListener('keydown', (e) => { if (e.key === 'Escape') closeView(); });
+$('replay').addEventListener('click', closeView);
 $('bubble').addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') readAt = clock; });
 $('bubble').addEventListener('pointerleave', () => { readAt = -99; });
 $('light').addEventListener('click', strike);
@@ -1241,7 +1289,7 @@ $('mute').addEventListener('click', () => {
 });
 
 $('scene').addEventListener('pointerdown', (e) => {
-    if (e.button || e.target.closest('button, .toast, .hit')) return;
+    if (e.button || e.target.closest('button, .toast, .hit, .memo, #view, #now img')) return;
     if (state === 'party') {
         initAudio();
         if (e.clientY >= wallTop) return turnTo('wall');

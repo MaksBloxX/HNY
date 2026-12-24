@@ -14,15 +14,17 @@ const TEXT = {
         frames: ['সেমিস্টার', 'নতুন ব্যাচ', 'ইভেন্ট', 'ট্যুর', 'স্কিল', 'ক্লাব?', '?'],
         oldStory: {
             2026: [
-                { t: 'অ্যাঁ? ও, তোমরা এসে গেছ! আমি {old}। এবার আমার যাওয়ার পালা।' },
-                { t: 'জানুয়ারি থেকে ডিসেম্বর: ক্লাস, আড্ডা, সেমিস্টার শেষ, পরিবারের হাসি। সব জমিয়ে রেখেছি, দেখো।' },
-                { t: 'CSE Day-তে কেউ কেউ পুরস্কার পেয়েছ। যারা পাওনি, তারাও মন থেকে হাততালি দিয়েছ।', art: 'award', cap: 'CSE Day' },
-                { t: 'ICPC-তে প্রবলেম সলভ হয়নি। কিন্তু অংশ নেওয়ার আনন্দটা? একদম Accepted!', art: 'icpc', cap: 'ICPC' },
-                { t: 'নতুন ম্যাডাম এলেন। তাঁর লেকচার ক্লাসগুলো সবাই কত ভালোবেসেছ!', art: 'lecture', cap: 'লেকচার' },
-                { t: 'EBAUB Day-র র‍্যালিতে একসাথে হেঁটেছ, কনসার্টে একসাথে গেয়েছ।', art: 'rally', cap: 'EBAUB Day' },
-                { t: 'আরও কত ইভেন্ট, কত পুরস্কার! একজন জিতলে খুশি হয়েছ সবাই।', art: 'medal', cap: 'পুরস্কার' },
-                { t: 'ঘুরতে গিয়ে যত মজা করেছ, সেই গল্প এখনো শেষ হয়নি।', art: 'trip', cap: 'ট্যুর' },
-                { t: 'স্যার-ম্যাডামরা অনুমতি দিয়েছেন, পাশে থেকেছেন। তাঁদের জন্য শ্রদ্ধা আর ভালোবাসা।', art: 'yes', cap: 'স্যার-ম্যাডাম' },
+                { t: 'অ্যাঁ? সবাই এসে গেছেন! আমি {old}। এবার আমার যাওয়ার পালা।' },
+                { t: 'জানুয়ারি থেকে ডিসেম্বর, কত স্মৃতি! সব জমিয়ে রেখেছি।' },
+                { t: 'পিঠা উৎসবের কথা মনে আছে? গরম পিঠা, হাসি আর আড্ডা। কী মজাই না হলো!', art: 'pitha', cap: 'পিঠা উৎসব' },
+                { t: 'চেনা ব্যাচ, চেনা মুখ। ক্লাস শেষেও যে বন্ধুত্বটা থেকে যায়।', art: 'friends', cap: 'বন্ধুত্ব' },
+                { t: 'মিটিং বসল, স্যার সবার কথা শুনলেন, অনুমতিও দিলেন। তাঁর প্রতি রইল শ্রদ্ধা আর ভালোবাসা।', art: 'meeting', cap: 'মিটিং' },
+                { t: 'বাসে চেপে ট্যুর আর পিকনিক! সেই হাসি-গল্প এখনো শেষ হয়নি।', art: 'tour', cap: 'ট্যুর' },
+                { t: 'তারপর এল CSE Day। কেক কাটা, হাততালি, পুরো ডিপার্টমেন্ট একসাথে।', art: 'cseday', cap: 'CSE Day' },
+                { t: 'ইভেন্টে কেউ কেউ পুরস্কার পেয়েছ। যারা পাওনি, তারাও মন থেকে হাততালি দিয়েছ।', art: 'prize', cap: 'পুরস্কার' },
+                { t: 'EBAUB Day-র র‍্যালিতে সবাই একসাথে হেঁটেছ, একসাথে গেয়েছ।', art: 'rally', cap: 'EBAUB Day' },
+                { t: 'আমাদের টিম ICPC-তেও গিয়েছিল। ফল যা-ই হোক, সাহস করে অংশ নেওয়াটাই Accepted!', art: 'icpc', cap: 'ICPC' },
+                { t: 'একজন প্রিয় ম্যাডাম বিদায় নিলেন, তাঁকে খুব মনে পড়বে। নতুন ম্যাডাম এলেন, তাঁর ক্লাসও সবাই ভালোবেসেছ।', art: 'farewell', cap: 'বিদায়' },
                 { t: 'এই সুন্দর দিনগুলো সঙ্গে নিয়ে যাচ্ছি। আমাদের আর দেখা হবে না। ভালো থেকো। বিদায়!', cry: true }
             ],
             any: [
@@ -79,16 +81,18 @@ const TEXT = {
         frames: ['Semester', 'New batch', 'Event', 'Trip', 'Skill', 'Club?', '?'],
         oldStory: {
             2026: [
-                { t: "Huh? Oh, you came! I'm {old}, and it's my turn to go." },
-                { t: 'January to December: classes, adda, the end of a semester, smiles at home. I kept it all. Look.' },
-                { t: 'On CSE Day some of you won awards. The rest of you clapped, and you meant it.', art: 'award', cap: 'CSE Day' },
-                { t: 'No problem got solved at ICPC. But the joy of taking part? Accepted!', art: 'icpc', cap: 'ICPC' },
-                { t: 'A new madam joined us, and how you loved her lectures!', art: 'lecture', cap: 'Lecture' },
-                { t: 'On EBAUB Day you walked the rally together and sang together at the concert.', art: 'rally', cap: 'EBAUB Day' },
-                { t: 'So many more events, so many prizes! When one of you won, everyone was happy.', art: 'medal', cap: 'Prizes' },
-                { t: 'You had so much fun on the trips that the stories are still going.', art: 'trip', cap: 'Trip' },
-                { t: 'Your sirs and madams said yes and stood by you. Respect and love to them.', art: 'yes', cap: 'Teachers' },
-                { t: "I'm taking these good days with me. We won't meet again. Look after each other. Bye!", cry: true }
+                { t: 'Huh? Everyone\'s here! I\'m {old}, and it\'s my turn to go.' },
+                { t: 'January to December, so many memories! I kept them all.' },
+                { t: 'Remember the pitha festival? Warm pitha, laughter and adda. What fun that was!', art: 'pitha', cap: 'Pitha fest' },
+                { t: 'A familiar batch, familiar faces. The kind of friendship that stays after class.', art: 'friends', cap: 'Friends' },
+                { t: 'We held a meeting. Sir heard everyone out and gave his permission. Our respect and love to him.', art: 'meeting', cap: 'Meeting' },
+                { t: 'Tour and picnic, all aboard the bus! Those stories are still going.', art: 'tour', cap: 'Tour' },
+                { t: 'Then came CSE Day. Cake, applause, the whole department together.', art: 'cseday', cap: 'CSE Day' },
+                { t: 'Some of you won prizes at the events. The rest of you clapped, and you meant it.', art: 'prize', cap: 'Prizes' },
+                { t: 'On EBAUB Day you walked the rally together and sang together.', art: 'rally', cap: 'EBAUB Day' },
+                { t: 'Our team went to ICPC too. Whatever the result, daring to take part was Accepted!', art: 'icpc', cap: 'ICPC' },
+                { t: 'A much loved madam said goodbye, and she will be missed. A new madam joined, and you loved her classes too.', art: 'farewell', cap: 'Farewell' },
+                { t: 'I\'m taking these good days with me. We won\'t meet again. Look after each other. Bye!', cry: true }
             ],
             any: [
                 { t: "Huh? Oh, you came! I'm {old}, and it's my turn to go." },
