@@ -705,7 +705,7 @@ function showLine() {
     b.classList.add('in');
     if (line.art) {
         const i = story().filter((l) => l.art).indexOf(line);
-        if (!memos[i].classList.contains('on')) after(.2, () => (ART[line.art].includes('<image') ? hang : reveal)(i));
+        if (!memos[i].classList.contains('on')) if (!isPhoto(line.art)) after(.2, () => reveal(i));
     }
     showNow(line);
     if (line.frames) memos.forEach((m, i) => { if (!m.classList.contains('on')) after(.4 + i * .12, () => hang(i)); });
@@ -717,20 +717,47 @@ function showLine() {
     speaker().el.classList.toggle('crying', !!line.cry);
     if (who === 'old' && at === story().length - 1) armFuse();
 }
-/* The photo of the line being told, shown large: on the wall (upright) or beside the bubble (sideways) */
+/* Each memory is a card: it pops in, floats while its story is told, then flies to the line */
+let card = -1;
+const isPhoto = (k) => Boolean(k) && ART[k].includes('<image');
+function flyHome() {
+    const i = card, box = $('now');
+    card = -1;
+    if (i < 0 || box.hidden || !memos[i]) return;
+    const old = box.firstElementChild, a = old.getBoundingClientRect(), ghost = old.cloneNode(true);
+    ghost.className = 'card ghost';
+    Object.assign(ghost.style, { left: a.left + 'px', top: a.top + 'px', width: a.width + 'px' });
+    document.body.append(ghost);
+    const h = memos[i].getBoundingClientRect(), z = h.width / a.width;
+    const move = `translate(${h.left + h.width / 2 - a.left - a.width / 2}px, ${h.top + h.height / 2 - a.top - a.height / 2}px)`;
+    ghost.animate([{ transform: 'none' }, { transform: 'rotate(-8deg) scale(1.06)', offset: .2 }, { transform: `${move} rotate(10deg) scale(${z})` }],
+        { duration: calm ? 1 : 750, easing: 'cubic-bezier(.5,0,.3,1)' }).onfinish = () => {
+        ghost.remove();
+        if ((state === 'story' || state === 'ready') && memos[i] && !memos[i].classList.contains('on')) hang(i);
+    };
+}
 function showNow(line) {
-    const box = $('now'), img = box.querySelector('img');
-    box.hidden = !line.art || !ART[line.art].includes('<image');
-    if (box.hidden) return;
-    const tall = W < H, left = 10, top = tall ? wallTop + 22 : 100;
-    const width = tall ? W - 20 : Math.max(120, $('bubble').offsetLeft - 20);
-    const height = tall ? H - top - 12 : Math.max(80, stageRect.top - top - 8);
+    const box = $('now'), photo = isPhoto(line.art);
+    const i = photo ? story().filter((l) => l.art).indexOf(line) : -1;
+    const fresh = i !== card;
+    if (fresh) flyHome();
+    box.hidden = !photo;
+    if (!photo) return;
+    card = i;
+    const tall = W < H, left = 10, top = tall ? wallTop + 14 : 96;
+    const width = tall ? W - 20 : Math.max(150, $('bubble').offsetLeft - 20);
+    const height = tall ? H - top - 8 : Math.max(110, stageRect.top - top - 6);
     Object.assign(box.style, { left: left + 'px', top: top + 'px', width: width + 'px', height: height + 'px' });
+    const el = box.firstElementChild, img = el.querySelector('img');
+    el.style.width = Math.min(width - 12, (height - 40) * 4 / 3 + 12) + 'px';
     img.src = `images/memories/${line.art}.jpg`;
     img.alt = line.cap;
-    img.classList.remove('in');
-    void img.offsetWidth;
-    img.classList.add('in');
+    el.querySelector('p').textContent = line.cap;
+    if (!fresh) return;
+    el.classList.remove('in');
+    void el.offsetWidth;
+    el.classList.add('in');
+    sfx.snap();
 }
 addEventListener('resize', () => setTimeout(() => { if (!$('now').hidden) showNow(story()[at]); }, 150));
 /* A long line on a short phone would climb over the pictures, so the text gives way a little. */
@@ -1268,7 +1295,7 @@ $('now').querySelector('img').addEventListener('click', (e) => {
     clearInterval(holding);
     holding = setInterval(() => { readAt = clock; }, 200);
 });
-['light', 'replay', 'lang'].forEach((id) => $(id).addEventListener('click', () => { if (id !== 'lang') $('now').hidden = true; }));
+['light', 'replay', 'lang'].forEach((id) => $(id).addEventListener('click', () => { if (id !== 'lang') { $('now').hidden = true; card = -1; document.querySelectorAll('.ghost').forEach((g) => g.remove()); } }));
 addEventListener('keydown', (e) => { if (e.key === 'Escape') closeView(); });
 $('replay').addEventListener('click', closeView);
 $('bubble').addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') readAt = clock; });
