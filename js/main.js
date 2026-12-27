@@ -496,7 +496,7 @@ const SKETCH = [
 const BLANK = '<rect width="80" height="62" fill="#e6eef3"/><rect x="8" y="8" width="64" height="46" rx="4" fill="none" stroke="#8ba0b4" stroke-width="2.500" stroke-dasharray="6 5"/>';
 
 /* Real photos of the year: images/memories/NAME.jpg, used with art: 'NAME' in text.js */
-['pitha', 'friends', 'meeting', 'tour', 'cseday', 'prize', 'rally', 'icpc', 'farewell'].forEach((k) => {
+['pitha', 'friends', 'meeting', 'tour', 'cseday', 'prize', 'rally', 'icpc', 'farewell', 'batch'].forEach((k) => {
     new Image().src = `images/memories/${k}.jpg`;
     ART[k] = `<rect width="80" height="62" fill="#0d1729"/><image href="images/memories/${k}.jpg" width="80" height="62" preserveAspectRatio="xMidYMid meet"/>`;
 });

@@ -25,7 +25,7 @@ const TEXT = {
                 { t: 'র‍্যালির ভিড়ে হাসি, কনসার্টের আলোয় হাজারো মুখ। দিনটা ফুরিয়ে গেল, রেশটা ফুরায়নি।', art: 'rally', cap: 'EBAUB Day' },
                 { t: 'পুরস্কার হাতে কী খুশি! যারা পাওনি, তারাও মন থেকে হাততালি দিয়েছ।', art: 'prize', cap: 'পুরস্কার' },
                 { t: 'আমাদের টিম ICPC-তেও গিয়েছিল। ফল যা-ই হোক, সাহস করে অংশ নেওয়াটাই Accepted!', art: 'icpc', cap: 'ICPC' },
-                { t: 'এত কিছুর ফাঁকেও পড়াশোনা, সেমিস্টার আর পরীক্ষা শেষ করে ফেলেছ। সাবাশ!', art: 'semester', cap: 'সেমিস্টার' },
+                { t: 'এত কিছুর ফাঁকেও পড়াশোনা, সেমিস্টার আর পরীক্ষা শেষ করে ফেলেছ। সাবাশ!', art: 'batch', cap: 'সেমিস্টার' },
                 { t: 'এই সুন্দর দিনগুলো সঙ্গে নিয়ে যাচ্ছি। আমাদের আর দেখা হবে না। ভালো থেকো। বিদায়!', cry: true }
             ],
             any: [
@@ -33,7 +33,7 @@ const TEXT = {
                 { t: 'জানুয়ারি থেকে ডিসেম্বর, কত ক্লাস করলে! কোনোটায় মন ছিল, কোনোটায় শুধু হাজিরা।', art: 'class', cap: 'ক্লাস' },
                 { t: 'ক্লাস শেষে চা আর আড্ডা। পাঁচ মিনিট বলে বসতে, উঠতে দুই ঘণ্টা পর।', art: 'adda', cap: 'আড্ডা' },
                 { t: 'কেউ পুরস্কার পেয়েছ, বাকিরা হাত লাল করে তালি দিয়েছ।', art: 'award', cap: 'পুরস্কার' },
-                { t: 'রাত জেগে পড়া, অ্যাসাইনমেন্ট, ভাইভা। কষ্ট হলেও সেমিস্টারটা শেষ করেই ছেড়েছ।', art: 'semester', cap: 'সেমিস্টার' },
+                { t: 'রাত জেগে পড়া, অ্যাসাইনমেন্ট, ভাইভা। কষ্ট হলেও সেমিস্টারটা শেষ করেই ছেড়েছ।', art: 'batch', cap: 'সেমিস্টার' },
                 { t: 'তোমাদের জন্য পরিবারের মানুষগুলোও কত হেসেছে। এটাই আমার সবচেয়ে প্রিয় ছবি।', art: 'family', cap: 'পরিবার' },
                 { t: 'এই সুন্দর দিনগুলো সঙ্গে নিয়ে যাচ্ছি। আমাদের আর দেখা হবে না। ভালো থেকো। বিদায়!', cry: true }
             ]
@@ -93,7 +93,7 @@ const TEXT = {
                 { t: 'Laughter in the rally, a sea of faces in the concert lights. The day ended, but the feeling has not.', art: 'rally', cap: 'EBAUB Day' },
                 { t: 'So happy with a prize in hand! The rest of you clapped, and you meant it.', art: 'prize', cap: 'Prizes' },
                 { t: 'Our team went to ICPC too. Whatever the result, daring to take part was Accepted!', art: 'icpc', cap: 'ICPC' },
-                { t: 'Through it all you finished your studies, the semester and the exams. Well done!', art: 'semester', cap: 'Semester' },
+                { t: 'Through it all you finished your studies, the semester and the exams. Well done!', art: 'batch', cap: 'Semester' },
                 { t: 'I\'m taking these good days with me. We won\'t meet again. Look after each other. Bye!', cry: true }
             ],
             any: [
@@ -101,7 +101,7 @@ const TEXT = {
                 { t: 'January to December, so many classes. Some had your attention. Some only had your attendance.', art: 'class', cap: 'Class' },
                 { t: 'Then cha and adda. You sat down for five minutes and got up two hours later.', art: 'adda', cap: 'Adda' },
                 { t: 'Some of you won awards. The rest clapped until their hands were red.', art: 'award', cap: 'Award' },
-                { t: 'Late nights, assignments, vivas. It was hard, and you still finished the semester.', art: 'semester', cap: 'Semester' },
+                { t: 'Late nights, assignments, vivas. It was hard, and you still finished the semester.', art: 'batch', cap: 'Semester' },
                 { t: 'You made people at home smile. That one is my favourite picture.', art: 'family', cap: 'Family' },
                 { t: "I'm taking these good days with me. We won't meet again. Look after each other. Bye!", cry: true }
             ]
