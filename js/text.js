@@ -23,29 +23,30 @@ const TEXT = {
                 { t: 'কয়েক দিনের আনন্দভ্রমণ! পথের গান, নতুন জায়গা আর অফুরন্ত মজা।', art: 'tour', cap: 'ট্যুর' },
                 { t: 'রাত জেগে বানানো প্রজেক্ট যেদিন সবাই ঘিরে দেখল, সেদিন সব কষ্ট মিষ্টি হয়ে গেল। কেকের চেয়েও বেশি!', art: 'cseday', cap: 'CSE Day' },
                 { t: 'র‍্যালির ভিড়ে হাসি, কনসার্টের আলোয় হাজারো মুখ। দিনটা ফুরিয়ে গেল, রেশটা ফুরায়নি।', art: 'rally', cap: 'EBAUB Day' },
-                { t: 'পুরস্কার হাতে কী খুশি! যারা পাওনি, তারাও মন থেকে হাততালি দিয়েছ।', art: 'prize', cap: 'পুরস্কার' },
+                { t: 'পুরস্কার হাতে কী খুশি! বাকিদের জোর হাততালি, আর স্যার-ম্যাডামদের মুখে গর্বের হাসি।', art: 'prize', cap: 'পুরস্কার' },
                 { t: 'আমাদের টিম ICPC-তেও গিয়েছিল। ফল যা-ই হোক, সাহস করে অংশ নেওয়াটাই Accepted!', art: 'icpc', cap: 'ICPC' },
-                { t: 'এত কিছুর ফাঁকেও পড়াশোনা, সেমিস্টার আর পরীক্ষা শেষ করে ফেলেছ। সাবাশ!', art: 'batch', cap: 'সেমিস্টার' },
-                { t: 'এই সুন্দর দিনগুলো সঙ্গে নিয়ে যাচ্ছি। আমাদের আর দেখা হবে না। ভালো থেকো। বিদায়!', cry: true }
+                { t: 'পড়াশোনা, সেমিস্টার আর পরীক্ষা, পুরো পথে স্যার-ম্যাডামরা পাশে ছিলেন। তাই বছরটা এত সুন্দর করে শেষ হলো। ধন্যবাদ আপনাদের!', art: 'batch', cap: 'সেমিস্টার' },
+                { t: 'কিছু মুখ হয়তো আর রোজ দেখা হবে না, কিছু আড্ডা আর ফিরবে না। তবু সবটা মনে থেকে যাবে।' },
+                { t: 'এই সুন্দর দিনগুলো সঙ্গে নিয়ে যাচ্ছি। আমাদের আর দেখা হবে না। সবাই ভালো থাকবেন। বিদায়!', cry: true }
             ],
             any: [
                 { t: 'অ্যাঁ? ও, তোমরা এসে গেছ! আমি {old}। এবার আমার যাওয়ার পালা।' },
                 { t: 'জানুয়ারি থেকে ডিসেম্বর, কত ক্লাস করলে! কোনোটায় মন ছিল, কোনোটায় শুধু হাজিরা।', art: 'class', cap: 'ক্লাস' },
                 { t: 'ক্লাস শেষে চা আর আড্ডা। পাঁচ মিনিট বলে বসতে, উঠতে দুই ঘণ্টা পর।', art: 'adda', cap: 'আড্ডা' },
                 { t: 'কেউ পুরস্কার পেয়েছ, বাকিরা হাত লাল করে তালি দিয়েছ।', art: 'award', cap: 'পুরস্কার' },
-                { t: 'রাত জেগে পড়া, অ্যাসাইনমেন্ট, ভাইভা। কষ্ট হলেও সেমিস্টারটা শেষ করেই ছেড়েছ।', art: 'batch', cap: 'সেমিস্টার' },
+                { t: 'পড়াশোনা, সেমিস্টার আর পরীক্ষা, পুরো পথে স্যার-ম্যাডামরা পাশে ছিলেন। তাই বছরটা এত সুন্দর করে শেষ হলো। ধন্যবাদ আপনাদের!', art: 'batch', cap: 'সেমিস্টার' },
                 { t: 'তোমাদের জন্য পরিবারের মানুষগুলোও কত হেসেছে। এটাই আমার সবচেয়ে প্রিয় ছবি।', art: 'family', cap: 'পরিবার' },
                 { t: 'এই সুন্দর দিনগুলো সঙ্গে নিয়ে যাচ্ছি। আমাদের আর দেখা হবে না। ভালো থেকো। বিদায়!', cry: true }
             ]
         },
         newStory: { any: [
-            { t: 'আসসালামু আলাইকুম! আমি {new}। একটু জোরে নামলাম, সরি! এই খালি ফ্রেমগুলো তোমাদের জন্য।', frames: true },
-            { t: 'নতুন সেমিস্টার শুরু হবে, নতুন ব্যাচ আসবে। তোমরা হয়ে যাবে আরেকটু সিনিয়র।', draw: [0, 1] },
-            { t: 'নতুন ইভেন্ট হবে, নতুন ট্যুর হবে। ব্যাগটা এবার আগেই গুছিয়ে রেখো।', draw: [2, 3] },
-            { t: { 2027: 'নতুন কিছু শিখবে, নতুন স্কিল হবে। ICPC-তে আবার যাবে, এবার বেলুন নিয়ে ফিরবে, ইনশাআল্লাহ।', any: 'নতুন কিছু শিখবে, নতুন স্কিল হবে। আজ যেটা কঠিন, একদিন সেটাই সহজ লাগবে।' }, draw: [4] },
-            { t: { 2027: 'একটা ক্লাবও চালু হতে পারে! আইডিয়াগুলো এখন থেকেই জমিয়ে রাখো।', any: 'ক্লাব নিয়ে আইডিয়া আছে? এখন থেকেই জমিয়ে রাখো।' }, draw: [5] },
+            { t: 'আসসালামু আলাইকুম! আমি {new}। একটু জোরে নামলাম, সরি! এই খালি ফ্রেমগুলো আপনাদের সবার জন্য।', frames: true },
+            { t: 'নতুন সেমিস্টার, নতুন ব্যাচ! আজকের জুনিয়র কাল সিনিয়র হয়ে নতুনদের হাত ধরবে।', draw: [0, 1] },
+            { t: 'নতুন ইভেন্ট, নতুন ট্যুর, আর স্যার-ম্যাডামদের সঙ্গে আরও অনেক সুন্দর স্মৃতি, ইনশাআল্লাহ।', draw: [2, 3] },
+            { t: { 2027: 'নতুন স্কিল, নিজেদের বানানো প্রজেক্ট! ICPC-তে আবার যাবে আমাদের টিম, এবার বেলুন নিয়ে ফিরবে, ইনশাআল্লাহ।', any: 'নতুন কিছু শেখা হবে। আজ যেটা কঠিন, একদিন সেটাই সহজ লাগবে।' }, draw: [4] },
+            { t: { 2027: 'একটা ক্লাবও চালু হতে পারে, যেখানে সিনিয়ররা শেখাবে আর জুনিয়ররা সাহস পাবে।', any: 'ক্লাব নিয়ে আইডিয়া আছে? এখন থেকেই জমিয়ে রাখো।' }, draw: [5] },
             { t: 'আর শেষ ফ্রেমটা? ওখানে কী আসবে, তা আল্লাহই ভালো জানেন।', draw: [6] },
-            { t: 'চলো, শুরু করি। সামনের দিনগুলোতে দেখা হবে, ইনশাআল্লাহ!' }
+            { t: 'চলুন, শুরু করি! সবার জন্য রইল দোয়া আর শুভকামনা।' }
         ] },
         to: 'সকল শিক্ষক ও শিক্ষার্থীকে',
         letter: {
@@ -91,9 +92,10 @@ const TEXT = {
                 { t: 'A few days of Anandabhraman! Songs on the road, new places and endless fun.', art: 'tour', cap: 'Tour' },
                 { t: 'The day everyone gathered round the projects we stayed up to build, all the hard work turned sweet. Sweeter than cake!', art: 'cseday', cap: 'CSE Day' },
                 { t: 'Laughter in the rally, a sea of faces in the concert lights. The day ended, but the feeling has not.', art: 'rally', cap: 'EBAUB Day' },
-                { t: 'So happy with a prize in hand! The rest of you clapped, and you meant it.', art: 'prize', cap: 'Prizes' },
+                { t: 'So happy with a prize in hand! Loud applause from the rest, and proud smiles from our teachers.', art: 'prize', cap: 'Prizes' },
                 { t: 'Our team went to ICPC too. Whatever the result, daring to take part was Accepted!', art: 'icpc', cap: 'ICPC' },
-                { t: 'Through it all you finished your studies, the semester and the exams. Well done!', art: 'batch', cap: 'Semester' },
+                { t: 'Classes, semester and exams: our teachers stood by us all the way. That is why the year ended so well. Thank you!', art: 'batch', cap: 'Semester' },
+                { t: 'Some faces we may not see every day, and some addas will not come back. Still, we will remember it all.' },
                 { t: 'I\'m taking these good days with me. We won\'t meet again. Look after each other. Bye!', cry: true }
             ],
             any: [
@@ -101,19 +103,19 @@ const TEXT = {
                 { t: 'January to December, so many classes. Some had your attention. Some only had your attendance.', art: 'class', cap: 'Class' },
                 { t: 'Then cha and adda. You sat down for five minutes and got up two hours later.', art: 'adda', cap: 'Adda' },
                 { t: 'Some of you won awards. The rest clapped until their hands were red.', art: 'award', cap: 'Award' },
-                { t: 'Late nights, assignments, vivas. It was hard, and you still finished the semester.', art: 'batch', cap: 'Semester' },
+                { t: 'Classes, semester and exams: our teachers stood by us all the way. That is why the year ended so well. Thank you!', art: 'batch', cap: 'Semester' },
                 { t: 'You made people at home smile. That one is my favourite picture.', art: 'family', cap: 'Family' },
                 { t: "I'm taking these good days with me. We won't meet again. Look after each other. Bye!", cry: true }
             ]
         },
         newStory: { any: [
-            { t: "Assalamu alaikum! I'm {new}. Sorry about the landing. These empty frames are for you.", frames: true },
-            { t: 'A new semester will start and a new batch will come. You will all be a little more senior.', draw: [0, 1] },
-            { t: 'New events, new trips. Pack your bag early this time.', draw: [2, 3] },
-            { t: { 2027: 'You will learn new things and pick up new skills. And at the next ICPC, you come home with a balloon, inshaAllah.', any: 'You will learn new things and pick up new skills. What is hard today will feel easy one day.' }, draw: [4] },
-            { t: { 2027: 'A club might start too! Start saving your ideas.', any: 'Got ideas for a club? Start saving them now.' }, draw: [5] },
-            { t: 'And the last frame? Allah knows best what goes there.', draw: [6] },
-            { t: "Come on, let's begin. See you in the days ahead, inshaAllah!" }
+            { t: 'Assalamu alaikum! I\'m {new}. Sorry, I landed a bit hard! These empty frames are for all of you.', frames: true },
+            { t: 'A new semester, a new batch! Today\'s juniors will be seniors, helping the newcomers along.', draw: [0, 1] },
+            { t: 'New events, new tours, and many more lovely memories with our teachers, insha’Allah.', draw: [2, 3] },
+            { t: { 2027: 'New skills, projects of your own! Our team will go to ICPC again, and come back with a balloon, insha’Allah.', any: 'You will learn new things. What feels hard today will feel easy one day.' }, draw: [4] },
+            { t: { 2027: 'A club may start too, where seniors teach and juniors find courage.', any: 'Got ideas for a club? Start collecting them now.' }, draw: [5] },
+            { t: 'And the last frame? Only Allah knows what will fill it.', draw: [6] },
+            { t: 'Let\'s begin! Prayers and good wishes to everyone.' }
         ] },
         to: 'to every teacher and student',
         letter: {
